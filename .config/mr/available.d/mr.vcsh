@@ -1,5 +1,5 @@
 [$HOME/.config/vcsh/repo.d/config-mr.git]
-lib = VCSH_BRANCH="config-mr"
+lib = VCSH_BRANCH="master"
 checkout = vcsh clone -b "$VCSH_BRANCH" https://github.com/memoselyk/mr_dotfiles.git config-mr
 fixFetchPolicy =
     . "$HOME/.config/mr/lib/fetch-policy.sh" &&
