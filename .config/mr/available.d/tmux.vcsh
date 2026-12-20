@@ -1,0 +1,18 @@
+[$HOME/.config/vcsh/repo.d/dot-tmux.git]
+lib =
+    VCSH_BRANCH="dot-tmux"
+
+checkout =
+    . "$HOME/.config/mr/lib/fetch-policy.sh" &&
+    vcsh init dot-tmux &&
+    vcsh dot-tmux remote add origin \
+        https://github.com/memoselyk/mr_dotfiles.git &&
+    configure_vcsh_fetch dot-tmux '*-tmux' &&
+    vcsh dot-tmux config remote.origin.tagOpt --no-tags &&
+    vcsh dot-tmux config remote.origin.prune true &&
+    vcsh dot-tmux fetch origin &&
+    vcsh dot-tmux checkout --track -b "$VCSH_BRANCH" \
+        "origin/$VCSH_BRANCH"
+fixFetchPolicy =
+    . "$HOME/.config/mr/lib/fetch-policy.sh" &&
+    fix_vcsh_fetch dot-tmux '*-tmux'
