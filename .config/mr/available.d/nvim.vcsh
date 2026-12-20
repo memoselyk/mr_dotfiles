@@ -1,0 +1,18 @@
+[$HOME/.config/vcsh/repo.d/dot-nvim.git]
+lib =
+    VCSH_BRANCH="dot-nvim"
+
+checkout =
+    . "$HOME/.config/mr/lib/fetch-policy.sh" &&
+    vcsh init dot-nvim &&
+    vcsh dot-nvim remote add origin \
+        https://github.com/memoselyk/mr_dotfiles.git &&
+    configure_vcsh_fetch dot-nvim '*-nvim' &&
+    vcsh dot-nvim config remote.origin.tagOpt --no-tags &&
+    vcsh dot-nvim config remote.origin.prune true &&
+    vcsh dot-nvim fetch origin &&
+    vcsh dot-nvim checkout --track -b "$VCSH_BRANCH" \
+        "origin/$VCSH_BRANCH"
+fixFetchPolicy =
+    . "$HOME/.config/mr/lib/fetch-policy.sh" &&
+    fix_vcsh_fetch dot-nvim '*-nvim'
