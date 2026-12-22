@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# The initial clone has just checked out the policy library and its own hooks.
+. "$HOME/.config/mr/lib/fetch-policy.sh"
+fix_config_mr_fetch

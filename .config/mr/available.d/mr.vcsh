@@ -1,5 +1,7 @@
 [$HOME/.config/vcsh/repo.d/config-mr.git]
-checkout = vcsh clone https://github.com/memoselyk/mr_dotfiles.git config-mr
-pre_update = git config --unset-all remote.origin.fetch && \
-    git config --add remote.origin.fetch "+refs/heads/master:refs/remotes/origin/master"
+lib = VCSH_BRANCH="config-mr"
+checkout = vcsh clone -b "$VCSH_BRANCH" https://github.com/memoselyk/mr_dotfiles.git config-mr
+fixFetchPolicy =
+    . "$HOME/.config/mr/lib/fetch-policy.sh" &&
+    fix_config_mr_fetch
 order = 4

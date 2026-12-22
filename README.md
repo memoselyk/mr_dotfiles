@@ -8,9 +8,20 @@
 
 ## Bootstrap
 
+```sh
+vcsh clone -b config-mr https://github.com/memoselyk/mr_dotfiles.git config-mr
 ```
-vcsh clone [-b <branch>] https://github.com/memoselyk/mr_dotfiles.git config-mr
+
+New clones automatically restrict subsequent fetches to the checked-out branch
+and its sibling branch pattern. To repair the policy of an existing repository:
+
+```sh
+mr -c "$HOME/.mrconfig" -d "$HOME/.config/vcsh/repo.d/config-mr.git" fixFetchPolicy
 ```
+
+The action uses the current branch and sibling pattern; it does not remove
+existing remote-tracking refs. Subsequent fetches prune stale refs according
+to the configured refspecs. `mr update` does not repair an existing policy.
 
 ## Adding existing repos
 

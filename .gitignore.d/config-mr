@@ -5,6 +5,8 @@
 !/.config/mr
 !/.config/mr/available.d
 !/.config/mr/available.d/*
+!/.config/mr/lib
+!/.config/mr/lib/*
 !/.config/mr/config.d
 !/.config/mr/config.d/*
 !/.config/vcsh
