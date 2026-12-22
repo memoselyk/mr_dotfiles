@@ -1,13 +1,13 @@
 [$HOME/.config/vcsh/repo.d/dot-git.git]
 lib =
-    VCSH_BRANCH="git"
+    VCSH_BRANCH="dot-git"
 
 checkout =
     . "$HOME/.config/mr/lib/fetch-policy.sh" &&
     vcsh init dot-git &&
     vcsh dot-git remote add origin \
         https://github.com/memoselyk/mr_dotfiles.git &&
-    configure_vcsh_fetch dot-git '*-git' 'git' &&
+    configure_vcsh_fetch dot-git '*-git' 'dot-git' &&
     vcsh dot-git config remote.origin.tagOpt --no-tags &&
     vcsh dot-git config remote.origin.prune true &&
     vcsh dot-git fetch origin &&
