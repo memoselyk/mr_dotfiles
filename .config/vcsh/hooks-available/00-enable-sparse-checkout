@@ -19,4 +19,4 @@ fi
 ln -s "$sparse_config" "$GIT_DIR/info/sparse-checkout"
 
 # Remove excluded files
-git read-tree -mu HEAD
+if git rev-parse --verify HEAD >/dev/null 2>&1; then git read-tree -mu HEAD; fi
