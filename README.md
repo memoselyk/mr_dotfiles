@@ -9,7 +9,7 @@
 ## Bootstrap
 
 ```sh
-vcsh clone -b config-mr https://github.com/memoselyk/mr_dotfiles.git config-mr
+vcsh clone -b master https://github.com/memoselyk/mr_dotfiles.git config-mr
 ```
 
 New clones automatically restrict subsequent fetches to the checked-out branch
